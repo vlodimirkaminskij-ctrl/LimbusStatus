@@ -6,8 +6,8 @@
   "author": "you",
   "action": {
     "title": "Статус-эффекты",
-    "icon": "/icon.svg",
-    "popover": "/index.html",
+    "icon": "https://vlodimirkaminskij-ctrl.github.io/LimbusStatus/icon.svg",
+    "popover": "https://vlodimirkaminskij-ctrl.github.io/LimbusStatus/index.html",
     "width": 400,
     "height": 520
   }
