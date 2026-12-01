@@ -1,0 +1,14 @@
+{
+  "name": "Статус-эффекты",
+  "version": "1.0.0",
+  "manifest_version": 1,
+  "description": "Иконки статус-эффектов под токеном: сила, картинка, название, время.",
+  "author": "you",
+  "action": {
+    "title": "Статус-эффекты",
+    "icon": "/icon.svg",
+    "popover": "/index.html",
+    "width": 400,
+    "height": 520
+  }
+}
