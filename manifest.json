@@ -1,14 +1,15 @@
 {
   "name": "Статус-эффекты",
-  "version": "1.0.0",
+  "version": "1.3.0",
   "manifest_version": 1,
   "description": "Иконки статус-эффектов под токеном: сила, картинка, название, время.",
   "author": "you",
+  "background_url": "https://vlodimirkaminskij-ctrl.github.io/LimbusStatus/background.html",
   "action": {
     "title": "Статус-эффекты",
     "icon": "https://vlodimirkaminskij-ctrl.github.io/LimbusStatus/icon.svg",
     "popover": "https://vlodimirkaminskij-ctrl.github.io/LimbusStatus/index.html",
     "width": 400,
-    "height": 520
+    "height": 560
   }
 }
