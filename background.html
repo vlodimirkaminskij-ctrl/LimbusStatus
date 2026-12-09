@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Статус-эффекты</title>
-  <script type="module" crossorigin src="./app-v38.js"></script>
+  <script type="module" crossorigin src="./app-v39.js"></script>
   <link rel="stylesheet" crossorigin href="./style-v32.css">
 </head>
 <body>
@@ -59,10 +59,19 @@
     <label>Компактный режим (иконки и числа в одну строку)
       <input id="compact" type="checkbox" />
     </label>
+    <label title="Размер цифр силы и времени у статусов, в процентах от размера иконки">Цифры статусов: размер (%)
+      <input id="dgs" type="number" />
+    </label>
+    <label title="Расстояние каждой цифры от центра иконки по горизонтали, в % ширины иконки. Слева сила, справа время. 0 — обе в центре">Цифры: по X (% ширины)
+      <input id="dgx" type="number" />
+    </label>
+    <label title="Положение цифр по вертикали от центра иконки, в % высоты иконки. 0 — по центру иконки, 78 — под ней, отрицательное — выше центра">Цифры: по Y (% высоты)
+      <input id="dgy" type="number" />
+    </label>
     <label>Сдвиг под имя (в клетках)
       <input id="offset" type="number" min="0" max="2" step="0.05" value="0.3" />
     </label>
-    <div style="margin-top:6px;font-size:11px;opacity:.6">Версия 3.8</div>
+    <div style="margin-top:6px;font-size:11px;opacity:.6">Версия 3.9</div>
   </footer>
 </body>
 </html>
