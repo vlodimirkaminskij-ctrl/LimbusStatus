@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Статус-эффекты</title>
-  <script type="module" crossorigin src="./app-v46.js"></script>
+  <script type="module" crossorigin src="./app-v47.js"></script>
   <link rel="stylesheet" crossorigin href="./style-v32.css">
 </head>
 <body>
@@ -18,64 +18,49 @@
     <button class="tab" data-tab="diag">Диагностика</button>
     <button class="tab" data-tab="sins">Грехи</button>
     <button class="tab" data-tab="help">Справка</button>
+    <button class="tab" data-tab="settings">Настройки</button>
     <button class="tab" data-tab="log">Журнал</button>
   </nav>
   <main id="view"></main>
-  <footer>
-    <label>Положение строки
+  <footer id="sfoot" style="display:none"><details open style="margin:10px 0"><summary style="cursor:pointer;font-weight:600;color:var(--text);margin:6px 0">Игроки и права</summary><label>Игроки могут менять статусы
+      <select id="plock">
+        <option value="own">Только на своих токенах</option>
+        <option value="none">Никто (только ГМ)</option>
+      </select>
+    </label><label>Игроки могут менять ХП
+      <select id="hplock">
+        <option value="own">Только на своих токенах</option>
+        <option value="none">Никто (только ГМ)</option>
+      </select>
+    </label><label>Нумеровать копии токенов (Гоблин 2, 3…)
+      <input id="numc" type="checkbox" />
+    </label><label>Автоприменять врагов к новым токенам по имени
+      <input id="aenemy" type="checkbox" />
+    </label></details><details open style="margin:10px 0"><summary style="cursor:pointer;font-weight:600;color:var(--text);margin:6px 0">Статусы под токеном</summary><label>Положение строки
       <select id="pos">
         <option value="below">Под токеном</option>
         <option value="above">Над токеном</option>
         <option value="left">Слева</option>
         <option value="right">Справа</option>
       </select>
-    </label>
-    <label>Игроки могут менять статусы
-      <select id="plock">
-        <option value="own">Только на своих токенах</option>
-        <option value="none">Никто (только ГМ)</option>
-      </select>
-    </label>
-    <label>Игроки могут менять ХП
-      <select id="hplock">
-        <option value="own">Только на своих токенах</option>
-        <option value="none">Никто (только ГМ)</option>
-      </select>
-    </label>
-    <label>Шкалы: расстояние от центра (%)
-      <input id="hpr" type="number" min="40" max="160" />
-    </label>
-    <label>Шкалы: толщина (%)
-      <input id="hpt" type="number" min="30" max="300" />
-    </label>
-    <label>Статус при 0 концентрации
-      <select id="stun"></select>
-    </label>
-    <label>…на сколько раундов
-      <input id="stunt" type="number" min="0" />
-    </label>
-    <label>Нумеровать копии токенов (Гоблин 2, 3…)
-      <input id="numc" type="checkbox" />
-    </label>
-    <label>Автоприменять врагов к новым токенам по имени
-      <input id="aenemy" type="checkbox" />
-    </label>
-    <label>Компактный режим (иконки и числа в одну строку)
+    </label><label>Компактный режим (иконки и числа в одну строку)
       <input id="compact" type="checkbox" />
-    </label>
-    <label title="Размер цифр силы и времени у статусов, в процентах от размера иконки">Цифры статусов: размер (%)
-      <input id="dgs" type="number" />
-    </label>
-    <label title="Расстояние каждой цифры от центра иконки по горизонтали, в % ширины иконки. Слева сила, справа время. 0 — обе в центре">Цифры: по X (% ширины)
-      <input id="dgx" type="number" />
-    </label>
-    <label title="Положение цифр по вертикали от центра иконки, в % высоты иконки. 0 — по центру иконки, 78 — под ней, отрицательное — выше центра">Цифры: по Y (% высоты)
-      <input id="dgy" type="number" />
-    </label>
-    <label>Сдвиг под имя (в клетках)
+    </label><label>Сдвиг под имя (в клетках)
       <input id="offset" type="number" min="0" max="2" step="0.05" value="0.3" />
-    </label>
-    <div style="margin-top:6px;font-size:11px;opacity:.6">Версия 4.6</div>
-  </footer>
+    </label><label title="Размер цифр силы и времени у статусов, в процентах от размера иконки">Цифры статусов: размер (%)
+      <input id="dgs" type="number" />
+    </label><label title="Расстояние каждой цифры от центра иконки по горизонтали, в % ширины иконки. Слева сила, справа время. 0 — обе в центре">Цифры: по X (% ширины)
+      <input id="dgx" type="number" />
+    </label><label title="Положение цифр по вертикали от центра иконки, в % высоты иконки. 0 — по центру иконки, 78 — под ней, отрицательное — выше центра">Цифры: по Y (% высоты)
+      <input id="dgy" type="number" />
+    </label><label title="Общий множитель размера всех иконок, 50–200. 100 — как в шаблонах">Размер иконок статусов (%) <input id="ico" type="number" /></label><label title="80–200. 100 — как сейчас">Расстояние между строками (%) <input id="rowm" type="number" /></label></details><details open style="margin:10px 0"><summary style="cursor:pointer;font-weight:600;color:var(--text);margin:6px 0">Шкалы здоровья</summary><label>Шкалы: расстояние от центра (%)
+      <input id="hpr" type="number" min="40" max="160" />
+    </label><label>Шкалы: толщина (%)
+      <input id="hpt" type="number" min="30" max="300" />
+    </label><label title="30–120. Чем больше, тем длиннее каждая полоска">Длина дуги (градусов) <input id="hpa" type="number" /></label><label title="50–200">Размер чисел на шкалах (%) <input id="hpf" type="number" /></label><label title="">Цвет ХП <input id="chp" type="color" style="width:40px;height:26px;padding:0;border:none;background:none" /></label><label title="">Цвет временных ХП <input id="ctmp" type="color" style="width:40px;height:26px;padding:0;border:none;background:none" /></label><label title="">Цвет концентрации <input id="ccon" type="color" style="width:40px;height:26px;padding:0;border:none;background:none" /></label></details><details open style="margin:10px 0"><summary style="cursor:pointer;font-weight:600;color:var(--text);margin:6px 0">Бой</summary><label>Статус при 0 концентрации
+      <select id="stun"></select>
+    </label><label>…на сколько раундов
+      <input id="stunt" type="number" min="0" />
+    </label><label title="Применится при следующем ходе">Рамка текущего хода <input id="ccur" type="color" style="width:40px;height:26px;padding:0;border:none;background:none" /></label><label title="Применится при следующем ходе">Рамка следующего хода <input id="cnxt" type="color" style="width:40px;height:26px;padding:0;border:none;background:none" /></label></details><details open style="margin:10px 0"><summary style="cursor:pointer;font-weight:600;color:var(--text);margin:6px 0">Данные и обслуживание</summary><div class="msg" id="sinfo"></div><div class="row2"><button id="sbk">Сохранить всё в текст</button><button id="sbl">Загрузить из текста</button><button id="srs">Сбросить настройки</button></div><textarea id="sta" rows="3" placeholder="Сюда попадёт копия данных комнаты (библиотеки, враги, грехи, настройки). Для загрузки вставьте текст сюда и нажмите «Загрузить из текста»."></textarea><div style="margin-top:6px;font-size:11px;opacity:.6">Версия 4.7</div></details></footer>
 </body>
 </html>
